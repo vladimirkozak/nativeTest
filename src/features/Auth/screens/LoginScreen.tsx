@@ -2,9 +2,7 @@ import { TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../../shared/components/Button/Button";
 import Container from "../../../shared/components/Container/Container";
-import { useEffect, useState } from "react";
-import { request } from "../../../shared/api/client";
-import { loadTokens, saveTokens } from "../tokenStorage";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 const LoginScreen = () => {

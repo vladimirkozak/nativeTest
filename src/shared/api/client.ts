@@ -1,38 +1,71 @@
-import { loadTokens } from "../../features/auth/tokenStorage";
+import { clearTokens, loadTokens, saveTokens, Tokens } from "../../features/auth/tokenStorage";
 
 const BASE_URL = 'http://localhost:3000';
 
+type RequestOptions = {
+  method?: string,
+  params?: Record<string, string>,
+  body?: unknown,
+  auth?: boolean,
+};
+
+async function refreshTokens(tokens: Tokens): Promise<string | null> {
+  if (!tokens) {
+    return null;
+  }
+
+  const res = await fetch(`${BASE_URL}/auth/refresh`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ refreshToken: tokens.refreshToken }),
+  });
+
+  if (res.status === 401) {
+    await clearTokens();
+    return null;
+  }
+
+  if (!res.ok) {
+    console.log('refresh не обновлен');
+    return null;
+  }
+
+  const data: Tokens = await res.json();
+  await saveTokens(data);
+  return data.accessToken;
+}
+
 export const request = async (
   path: string,
-  options: {
-    method?: string,
-    params?,
-    body?: unknown,
-    auth?: boolean,
-  } = {}
+  { method = 'GET', params, body, auth }: RequestOptions = {}
 ) => {
-  const { method = 'GET', params, body, auth } = options;
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  }
 
-  if (auth) {
-    const tokens = await loadTokens();
-    const accessToken = tokens?.accessToken;
+  const send = async (accessToken?: string) => {
+    return fetch(`${BASE_URL}${path}`, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  };
 
-    console.log(accessToken);
-
-    if (accessToken) {
-      headers['Authorization'] = `Bearer ${accessToken}`
-    }
-  }
+  const initialToken = auth ? await loadTokens() : undefined;
 
   try {
-    const res = await fetch(`${BASE_URL}${path}`, {
-      method,
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    let res = await send(initialToken?.accessToken);
+
+    if (res.status === 401 && auth) {
+      console.log('просроченный токен');
+      const newAccessToken = await refreshTokens(initialToken);
+
+      if (newAccessToken) {
+        res = await send(newAccessToken);
+      }
+    }
 
     if (!res.ok) {
       throw new Error(`request error: ${res.status}`);

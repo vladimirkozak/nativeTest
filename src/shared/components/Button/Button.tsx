@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, PressableProps, StyleSheet, Text } from "react-native";
 
-type ButtonProps = {
+type ButtonProps = PressableProps & {
   title: string,
   variant?: 'buttonVariant',
   size?: 'ButtonSize',

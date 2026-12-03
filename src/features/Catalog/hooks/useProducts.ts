@@ -2,21 +2,18 @@ import { useEffect, useState } from "react";
 import { Product } from "../types";
 import { catalogApi } from "../api/catalogApi";
 
-export const useProducts = () => {
+export const useProducts = (slug?: string) => {
   const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
-
-  const load = async () => {
-    const data = await catalogApi.getProducts();
-    setProducts(data);
-  };
 
   useEffect(() => {
+    const load = async () => {
+      const data = await catalogApi.getProducts(slug);
+      setProducts(data);
+    };
     load();
-  }, []);
+  }, [slug]);
 
   return {
-    products
+    products,
   }
 };

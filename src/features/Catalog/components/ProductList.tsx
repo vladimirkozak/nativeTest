@@ -1,6 +1,8 @@
 import { FlatList, StyleSheet, View } from "react-native";
 import ProductCard from "./ProductCard";
 import { useProducts } from "../hooks/useProducts";
+import { CategoriesButton } from "./Categories/CategoriesButton";
+import { useState } from "react";
 
 const NUM_COLUMNS = 2;
 
@@ -9,16 +11,20 @@ const ItemSeparatorComponent = () => {
 }
 
 const ProductList = () => {
-  const { products } = useProducts();
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const { products } = useProducts(selectedCategory);
 
   return (
-    <FlatList
-      data={products}
-      numColumns={NUM_COLUMNS}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item, index }) => <ProductCard item={item} index={index} />}
-      ItemSeparatorComponent={ItemSeparatorComponent}
-    />
+    <View>
+      <CategoriesButton onSelectCategory={setSelectedCategory} />
+      <FlatList
+        data={products}
+        numColumns={NUM_COLUMNS}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item, index }) => <ProductCard item={item} index={index} />}
+        ItemSeparatorComponent={ItemSeparatorComponent}
+      />
+    </View>
   );
 };
 

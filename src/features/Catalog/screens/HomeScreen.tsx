@@ -3,7 +3,6 @@ import ProductList from '../components/ProductList';
 import Container from '../../../shared/components/Container/Container';
 
 function HomeScreen() {
-
   return (
     <SafeAreaView>
       <Container>

@@ -1,6 +1,11 @@
+import { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
-const Container = ({ children }) => {
+interface ContainerProps {
+  children: ReactNode,
+}
+
+const Container = ({ children }: ContainerProps) => {
   return (
     <View style={styles.container}>
       {children}

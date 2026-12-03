@@ -6,3 +6,10 @@ export interface Product {
   oldPrice: string,
   imageUrl: string,
 }
+
+export interface Category {
+  id: number,
+  name: string,
+  slug: string,
+  parentId: number,
+}

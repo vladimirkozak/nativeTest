@@ -1,10 +1,11 @@
 import { clearTokens, loadTokens, saveTokens, Tokens } from "../../features/auth/tokenStorage";
+import { buildQuery, QueryParams } from "./buildQuery";
 
 const BASE_URL = 'http://localhost:3000';
 
 type RequestOptions = {
   method?: string,
-  params?: Record<string, string>,
+  params?: QueryParams,
   body?: unknown,
   auth?: boolean,
 };
@@ -43,7 +44,7 @@ export const request = async (
 ) => {
 
   const send = async (accessToken?: string) => {
-    return fetch(`${BASE_URL}${path}`, {
+    return fetch(`${BASE_URL}${path}${buildQuery(params)}`, {
       method,
       headers: {
         'Content-Type': 'application/json',

@@ -1,9 +1,14 @@
 import { FlatList } from "react-native";
 import CartCard from "./CartCard";
 import { useCart } from "../hooks/useCart";
+import { useEffect } from "react";
 
 const CartList = () => {
-  const { products } = useCart();
+  const { products, getProducts } = useCart();
+
+  useEffect(() => {
+    getProducts();
+  }, [getProducts]);
 
   return (
     <FlatList

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Message } from "../types";
 
 export const MessageItem = ({ item } : { item: Message }) => {
-  console.log(item);
+  // console.log(1, item);
   return (
     <View style={styles.container}>
       <Text>{item.text}</Text>

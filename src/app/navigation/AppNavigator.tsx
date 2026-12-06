@@ -11,9 +11,10 @@ import RegisterScreen from '../../features/auth/screens/RegisterScreen';
 import LoginScreen from '../../features/auth/screens/LoginScreen';
 import { useAuth } from '../../features/auth/context/AuthContext';
 import OrdersScreen from '../../features/orders/screens/OrdersScreen';
+import { MainTabsParamList, RootStackParamList } from './types';
 
-const Tab = createBottomTabNavigator();
-const RootStack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator<MainTabsParamList>();
+const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 const MainTabs = () => {
   const { isLoggedIn } = useAuth();

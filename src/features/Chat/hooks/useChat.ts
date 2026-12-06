@@ -10,7 +10,7 @@ export const useChat = () => {
     return await chatApi.getConversations();
   }, []);
 
-  const getMessages = useCallback(async (conversationId: string) => {
+  const getMessages = useCallback(async (conversationId: number) => {
     return await chatApi.getMessages(conversationId);
   }, []);
 

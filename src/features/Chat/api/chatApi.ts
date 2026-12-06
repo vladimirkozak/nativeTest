@@ -9,7 +9,7 @@ export const chatApi = {
   getConversations: () => request('/conversations', {
     auth: true,
   }),
-  getMessages: (conversationId: string) => request(`/conversations/${conversationId}/messages`, {
+  getMessages: (conversationId: number) => request(`/conversations/${conversationId}/messages`, {
     auth: true,
   }),
 };

@@ -3,6 +3,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './navigation/AppNavigator';
 import { AuthProvider } from '../features/auth/context/AuthContext';
 import Drawer from '../shared/components/Drawer/Drawer';
+import { SocketProvider } from '../features/auth/context/SocketContext';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -18,9 +19,11 @@ function App() {
 function AppContent() {
   return (
     <AuthProvider>
-      <Drawer>
-        <AppNavigator />
-      </Drawer>
+      <SocketProvider>
+        <Drawer>
+          <AppNavigator />
+        </Drawer>
+      </SocketProvider>
     </AuthProvider>
   );
 }

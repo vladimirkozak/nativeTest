@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text } from "react-native";
 const ChatCard = ({ openConversation, item }) => {
   const navigation = useNavigation();
 
-  const onPressHandler = async (id) => {
+  const onPressHandler = async (id: number) => {
     // const conv = await openConversation('e9a5d1fc-e7dd-4326-a8f3-08953c5ae089');
     // console.log(conv.id);
     navigation.navigate('chatDetailScreen', { conversationId: id });
@@ -12,9 +12,7 @@ const ChatCard = ({ openConversation, item }) => {
 
   return (
     <Pressable style={styles.card} onPress={() => onPressHandler(item.id)}>
-      <Text>{item.peer.email}</Text>
-      {/* <Text>{item.name}</Text>
-      <Text>{item.lastMessage}</Text> */}
+      <Text>{item.peer.fullName}</Text>
     </Pressable>
   );
 };

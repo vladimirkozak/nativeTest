@@ -1,19 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import Card from "../../../shared/components/Card/Card";
+import { palette } from "../../../theme/palette";
 import { Message } from "../types";
 
-export const MessageItem = ({ item } : { item: Message }) => {
-  // console.log(1, item);
+export const MessageItem = ({ item }: { item: Message }) => {
   return (
-    <View style={styles.container}>
-      <Text>{item.text}</Text>
-    </View>
+    <Card style={styles.bubble}>
+      <Text style={styles.text}>{item.text}</Text>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 8,
-    borderWidth: 1,
-    borderRadius: 8,
+  bubble: {
+    alignSelf: "flex-start",
+    maxWidth: "80%",
+  },
+  text: {
+    fontSize: 15,
+    lineHeight: 20,
+    color: palette.gray900,
   },
 });

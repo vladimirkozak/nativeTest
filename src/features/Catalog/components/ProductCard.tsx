@@ -33,7 +33,7 @@ const ProductCard = ({ item, index }: ProductCardType) => {
           {/* <Text>{item.imageUrl}</Text> */}
         </View>
         <View style={styles.container}>
-          <Text>{item.name}</Text>
+          <Text style={styles.title} numberOfLines={2}>{item.name}</Text>
           <Text>*4.9</Text>
           <Text>{item.price}</Text>
           <Button title="В корзину" onPress={() => addToCartHandler(item.id)} />
@@ -62,5 +62,11 @@ const styles = StyleSheet.create({
   },
   container: {
     padding: 12,
-  }
+  },
+  title: {
+    fontSize: 14,
+    lineHeight: 20,
+    minHeight: 40,
+    marginBottom: 4,
+  },
 });

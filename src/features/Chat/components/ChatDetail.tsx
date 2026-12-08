@@ -7,6 +7,7 @@ import { Message } from "../types";
 import { RootStackParamList } from "../../../app/navigation/types";
 import Button from "../../../shared/components/Button/Button";
 import Input from "../../../shared/components/Input/Input";
+import { palette } from "../../../theme/palette";
 import { useSocket } from "../../auth/context/SocketContext";
 
 const ChatDetail = () => {
@@ -73,9 +74,11 @@ const ChatDetail = () => {
         data={messages}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => <MessageItem item={item} />}
+        contentContainerStyle={styles.listContent}
+        style={styles.list}
         inverted
       />
-      <View>
+      <View style={styles.composer}>
         <Input
           placeholder='enter a message ...'
           value={text}
@@ -91,6 +94,22 @@ export default ChatDetail;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
-  }
+    flex: 1,
+    backgroundColor: palette.gray100,
+  },
+  list: {
+    flex: 1,
+  },
+  listContent: {
+    padding: 16,
+    gap: 8,
+  },
+  composer: {
+    paddingHorizontal: 12,
+    paddingTop: 12,
+    paddingBottom: 12,
+    backgroundColor: palette.white,
+    borderTopWidth: 1,
+    borderTopColor: palette.gray100,
+  },
 });

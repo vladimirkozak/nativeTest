@@ -1,11 +1,14 @@
 import { StyleSheet } from "react-native";
 import ChatList from "../components/ChatsList";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Container from "../../../shared/components/Container/Container";
 
 const ChatsScreen = () => {
   return (
     <SafeAreaView style={styles.screen}>
-      <ChatList />
+      <Container>
+        <ChatList />
+      </Container>
     </SafeAreaView>
   );
 };

@@ -1,11 +1,14 @@
-import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CartList from '../components/CartList';
+import Container from '../../../shared/components/Container/Container';
+import { StyleSheet } from 'react-native';
 
 function CartScreen() {
   return (
     <SafeAreaView style={styles.screen}>
-      <CartList />
+      <Container>
+        <CartList />
+      </Container>
     </SafeAreaView>
   );
 }

@@ -1,9 +1,10 @@
-import { StyleSheet, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../../shared/components/Button/Button";
 import Container from "../../../shared/components/Container/Container";
+import Input from "../../../shared/components/Input/Input";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { StyleSheet } from "react-native";
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -22,13 +23,13 @@ const LoginScreen = () => {
   return (
     <SafeAreaView style={styles.screen}>
       <Container>
-        <TextInput
+        <Input
           placeholder="login"
           value={email}
           onChangeText={setEmail}
         />
-        <TextInput
-          placeholder="password" 
+        <Input
+          placeholder="password"
           value={password}
           onChangeText={setPassword}
         />

@@ -18,6 +18,6 @@ export default Container;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    margin: 16,
+    marginHorizontal: 8,
   }
 });

@@ -15,7 +15,7 @@ const ProductList = () => {
   const { products } = useProducts(selectedCategory);
 
   return (
-    <View style={styles.container}>
+    <View>
       <CategoriesButton onSelectCategory={setSelectedCategory} />
       <FlatList
         data={products}
@@ -31,9 +31,6 @@ const ProductList = () => {
 export default ProductList;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   itemSeparator: {
     height: 12
   },

@@ -1,11 +1,12 @@
 import { RouteProp, useRoute } from "@react-navigation/native";
 import { useEffect, useState } from "react";
-import { FlatList, StyleSheet, TextInput, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 import { useChat } from "../hooks/useChat";
 import { MessageItem } from "./MessageItem";
 import { Message } from "../types";
 import { RootStackParamList } from "../../../app/navigation/types";
 import Button from "../../../shared/components/Button/Button";
+import Input from "../../../shared/components/Input/Input";
 import { useSocket } from "../../auth/context/SocketContext";
 
 const ChatDetail = () => {
@@ -75,13 +76,12 @@ const ChatDetail = () => {
         inverted
       />
       <View>
-        <TextInput
+        <Input
           placeholder='enter a message ...'
           value={text}
           onChangeText={setText}
-          style={styles.textInput}
         />
-        <Button title='send' onPress={sendMessage} />
+        <Button title='send' onPress={sendMessage} variant='primary' />
       </View>
     </View>
   );
@@ -92,8 +92,5 @@ export default ChatDetail;
 const styles = StyleSheet.create({
   container: {
     flex: 1
-  },
-  textInput: {
-    fontSize: 20,
   }
 });

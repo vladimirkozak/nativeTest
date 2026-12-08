@@ -1,4 +1,4 @@
-import { TextInput } from "react-native";
+import { StyleSheet, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../../shared/components/Button/Button";
 import Container from "../../../shared/components/Container/Container";
@@ -18,7 +18,7 @@ const RegisterScreen = () => {
   }
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.screen}>
       <Container>
         <TextInput
           placeholder="login"
@@ -37,3 +37,9 @@ const RegisterScreen = () => {
 };
 
 export default RegisterScreen;
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+});

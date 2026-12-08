@@ -1,19 +1,27 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import Card from "../../../shared/components/Card/Card";
+import { palette } from "../../../theme/palette";
 
-const CartCard = ({ item }) => {
+const CartCard = ({ item }: { item: any }) => {
   return (
-    <View style={styles.container}>
-      <Text>{item?.product.name}</Text>
-      <Text>productId: {item?.productId}</Text>
-      <Text>quantity: {item?.quantity}</Text>
-    </View>
+    <Card>
+      <Text style={styles.title}>{item?.product.name}</Text>
+      <Text style={styles.meta}>Кол-во: {item?.quantity}</Text>
+    </Card>
   );
 };
 
 export default CartCard;
 
 const styles = StyleSheet.create({
-  container: {
-    borderWidth: 1,
-  }
+  title: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: palette.gray900,
+    marginBottom: 4,
+  },
+  meta: {
+    fontSize: 14,
+    color: palette.gray500,
+  },
 });

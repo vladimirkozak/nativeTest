@@ -1,27 +1,28 @@
 import { useNavigation } from "@react-navigation/native";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import Card from "../../../shared/components/Card/Card";
+import { palette } from "../../../theme/palette";
 
-const ChatCard = ({ openConversation, item }) => {
+const ChatCard = ({ item }: { item: any }) => {
   const navigation = useNavigation();
 
-  const onPressHandler = async (id: number) => {
-    // const conv = await openConversation('e9a5d1fc-e7dd-4326-a8f3-08953c5ae089');
-    // console.log(conv.id);
+  const onPressHandler = (id: number) => {
     navigation.navigate('chatDetailScreen', { conversationId: id });
-  }
+  };
 
   return (
-    <Pressable style={styles.card} onPress={() => onPressHandler(item.id)}>
-      <Text>{item.peer.fullName}</Text>
-    </Pressable>
+    <Card onPress={() => onPressHandler(item.id)}>
+      <Text style={styles.name}>{item.peer.fullName}</Text>
+    </Card>
   );
 };
 
 export default ChatCard;
 
 const styles = StyleSheet.create({
-  card: {
-    borderWidth: 1,
-    padding: 8,
-  }
+  name: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: palette.gray900,
+  },
 });

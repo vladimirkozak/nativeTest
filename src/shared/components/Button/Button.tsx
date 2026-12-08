@@ -1,34 +1,38 @@
-import { Pressable, PressableProps, StyleSheet, Text } from "react-native";
+import { Pressable, PressableProps, StyleProp, Text, ViewStyle } from "react-native";
+import {
+  ButtonSize,
+  ButtonVariant,
+  sizeStyles,
+  sizeTextStyles,
+  styles,
+  variantStyles,
+  variantTextStyles,
+} from "./styles";
 
-type ButtonProps = PressableProps & {
+type ButtonProps = Omit<PressableProps, 'style'> & {
   title: string,
-  variant?: 'buttonVariant',
-  size?: 'ButtonSize',
+  variant?: ButtonVariant,
+  size?: ButtonSize,
+  style?: StyleProp<ViewStyle>,
 };
 
 const Button = ({
   title,
-  variant,
-  size,
+  variant = 'default',
+  size = 'md',
+  style,
   ...rest
 }: ButtonProps) => {
   return (
-    <Pressable style={[
-      styles.base,
-    ]}
+    <Pressable
+      style={[styles.base, sizeStyles[size], variantStyles[variant], style]}
       {...rest}
     >
-      <Text>{title}</Text>
+      <Text style={[styles.text, sizeTextStyles[size], variantTextStyles[variant]]}>
+        {title}
+      </Text>
     </Pressable>
   );
 };
 
 export default Button;
-
-const styles = StyleSheet.create({
-  base: {
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  }
-});
